@@ -94,14 +94,10 @@ Restart Claude Code to pick up a new skill.
 
 | Script | |
 |---|---|
-| `sync-skills.ps1` | Links every `skills/*/` into `~/.claude/skills/`. `-Prune` removes links whose source is gone. |
+| `sync-skills.ps1` | Links every `skills/*/` into `~/.claude/skills/`. Repoints stale links, refuses to overwrite a real directory, and `-Prune` removes links whose source is gone. |
 | `new-skill.ps1` | Scaffolds `skills/<name>/SKILL.md` with valid frontmatter, then syncs. `-WithReferences`, `-WithScripts`, `-NoSync`. |
 | `fetch-repo.ps1` | Clones a repo into an isolated directory for scraping, with execution disabled. Prints the revision to record and the files to read first. |
 | `validate-skills.ps1` | Checks every skill against the Agent Skills spec — frontmatter fields, name/description limits, body length, reference depth. Exits 1 on failure, so it can gate a commit. |
-
-`scripts/sync-skills.ps1` links every `skills/*/` into `~/.claude/skills/`. It refuses to
-overwrite a real directory, repoints stale links, and takes `-Prune` to clean up links
-whose source is gone.
 
 Symlink creation on Windows requires Developer Mode (Settings → System → For developers)
 or an elevated shell. The script reports a failure rather than falling back to a copy.

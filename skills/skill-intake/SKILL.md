@@ -38,9 +38,17 @@ interpreter from inside it.
 pwsh -File scripts/fetch-repo.ps1 -Url <url>          # shallow, hooks off, no submodules
 ```
 
-Or by hand, with the same three protections — `--depth 1`, `-c core.hooksPath=/dev/null`,
-`--no-recurse-submodules`. A clone that runs hooks executes a stranger's code on this
-machine before you have read a line of it.
+Or by hand, with the same three protections — `--depth 1`, `--no-recurse-submodules`, and
+hooks pointed at an **empty directory**:
+
+```powershell
+mkdir -Force "$env:TEMP\skill-intake\.no-hooks" | Out-Null
+git -c core.hooksPath="$env:TEMP\skill-intake\.no-hooks" clone --depth 1 --no-recurse-submodules <url> <dir>
+```
+
+Not `/dev/null`: that is not a path on Windows, so git ignores the setting and the hooks
+run anyway. An empty directory is the portable way to say "no hooks". A clone that runs
+hooks executes a stranger's code on this machine before you have read a line of it.
 
 For a single page rather than a repo, fetch it with the `web-fetch` agent and work from
 its report.

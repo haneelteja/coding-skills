@@ -6,7 +6,8 @@
   Structural rules only, from https://agentskills.io/specification (see
   skills/skill-intake/references/spec.md):
     - name: required, 1-64 chars, ^[a-z0-9]+(-[a-z0-9]+)*$, must match the directory
-    - description: required, 1-1024 chars
+    - description: required, 1-1024 chars (YAML block scalars are followed and measured)
+    - compatibility: 1-500 chars when present
     - only name/description/license/compatibility/metadata/allowed-tools are defined fields
     - version is not a top-level field
     - SKILL.md body under 500 lines (recommendation -> warning, not failure)
@@ -21,6 +22,30 @@
 param()
 
 $ErrorActionPreference = 'Stop'
+
+# Reads one frontmatter scalar. A value of '|' or '>' opens a YAML block scalar, whose real
+# text sits on the following indented lines - splitting on the first colon alone returns the
+# '|' and silently passes a field nothing has checked.
+# Returns $null when the key is absent, '' when it is present but empty.
+function Get-FrontmatterValue {
+    param([string[]]$Lines, [string]$Key)
+
+    for ($i = 0; $i -lt $Lines.Count; $i++) {
+        if ($Lines[$i] -notmatch "^$([regex]::Escape($Key)):") { continue }
+
+        $value = ($Lines[$i] -split ':', 2)[1].Trim()
+        if ($value -match '^[|>][-+]?\d*$') {
+            $parts = @()
+            for ($j = $i + 1; $j -lt $Lines.Count; $j++) {
+                if ($Lines[$j] -match '^\S') { break }      # back to a top-level key
+                $parts += $Lines[$j].Trim()
+            }
+            $value = ($parts -join ' ').Trim()
+        }
+        return $value
+    }
+    return $null
+}
 
 $root   = Split-Path -Parent $PSScriptRoot
 $dir    = Join-Path $root 'skills'
@@ -45,7 +70,7 @@ foreach ($skill in Get-ChildItem -Path $dir -Directory | Sort-Object Name) {
         for ($i = 1; $i -lt $lines.Count; $i++) { if ($lines[$i].Trim() -eq '---') { $end = $i; break } }
         if ($end -lt 0) { $fail.Add('frontmatter is not closed') }
         else {
-            $fm = $lines[1..($end - 1)]
+            $fm = @($lines[1..($end - 1)])
             $body = $lines.Count - $end - 1
 
             # Top-level keys only: a nested mapping (metadata:) is indented, so skip indented lines.
@@ -59,22 +84,25 @@ foreach ($skill in Get-ChildItem -Path $dir -Directory | Sort-Object Name) {
                 }
             }
 
-            $nameLine = $fm | Where-Object { $_ -match '^name:' } | Select-Object -First 1
-            $descLine = $fm | Where-Object { $_ -match '^description:' } | Select-Object -First 1
+            $n      = Get-FrontmatterValue -Lines $fm -Key 'name'
+            $d      = Get-FrontmatterValue -Lines $fm -Key 'description'
+            $compat = Get-FrontmatterValue -Lines $fm -Key 'compatibility'
 
-            if (-not $nameLine) { $fail.Add('missing required field: name') }
+            if ($null -eq $n) { $fail.Add('missing required field: name') }
             else {
-                $n = ($nameLine -split ':', 2)[1].Trim()
                 if ($n -ne $skill.Name)            { $fail.Add("name '$n' does not match directory '$($skill.Name)'") }
                 if ($n.Length -lt 1 -or $n.Length -gt 64) { $fail.Add("name is $($n.Length) chars (spec: 1-64)") }
                 if ($n -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { $fail.Add("name '$n' breaks the charset rule (a-z 0-9, single hyphens)") }
             }
 
-            if (-not $descLine) { $fail.Add('missing required field: description') }
+            if ($null -eq $d) { $fail.Add('missing required field: description') }
             else {
-                $d = ($descLine -split ':', 2)[1].Trim()
                 if ($d.Length -lt 1)    { $fail.Add('description is empty') }
                 if ($d.Length -gt 1024) { $fail.Add("description is $($d.Length) chars (spec max: 1024)") }
+            }
+
+            if ($null -ne $compat -and $compat.Length -gt 500) {
+                $fail.Add("compatibility is $($compat.Length) chars (spec max: 500)")
             }
 
             if ($body -gt 500) { $warn.Add("body is $body lines (spec recommends under 500)") }
