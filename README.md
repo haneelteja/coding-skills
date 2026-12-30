@@ -16,6 +16,7 @@ up on its next start — there are no copies to drift.
 | `deploy-triage` | A deploy fails, something works locally but not in production, or a new service needs a host |
 | `git-pr-workflow` | Before committing, pushing, opening a PR, or merging |
 | `skill-intake` | A source is handed over to be scraped and installed as a new skill |
+| `karpathy-guidelines` | Before and during any non-trivial implementation, refactor, bug fix, or review |
 
 Skills load on description match — Claude reads the `description` in the frontmatter and
 invokes the skill when the work fits. There is no need to name one explicitly, though
