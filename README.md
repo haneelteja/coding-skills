@@ -49,11 +49,19 @@ skills/my-skill/
   SKILL.md          # required
   references/       # optional: longer docs the skill tells Claude to read on demand
   scripts/          # optional: executables the skill runs
+  assets/           # optional: templates, images, data files
 ```
 
-`SKILL.md` needs YAML frontmatter with `name` (kebab-case, matching the directory) and
-`description`. The description is the only part always in context, so it must state both
-*what the skill covers* and *when to use it* — that sentence is what triggers it.
+`SKILL.md` needs YAML frontmatter with `name` (1–64 chars, `a-z`/`0-9`/single hyphens,
+matching the directory) and `description` (max 1024 chars). Only `name`, `description`,
+`license`, `compatibility`, `metadata` and `allowed-tools` are defined fields — `version`
+is not top-level, it belongs under `metadata`. The full rules, with the loading tiers that
+explain why detail belongs in `references/`, are in
+[`skills/skill-intake/references/spec.md`](skills/skill-intake/references/spec.md).
+
+The description is the only part always in context, so it must state both *what the skill
+covers* and *when to use it* — that sentence is what triggers it. Run
+`pwsh -File scripts/validate-skills.ps1` before committing.
 
 Then:
 
@@ -81,6 +89,7 @@ Restart Claude Code to pick up a new skill.
 | `sync-skills.ps1` | Links every `skills/*/` into `~/.claude/skills/`. `-Prune` removes links whose source is gone. |
 | `new-skill.ps1` | Scaffolds `skills/<name>/SKILL.md` with valid frontmatter, then syncs. `-WithReferences`, `-WithScripts`, `-NoSync`. |
 | `fetch-repo.ps1` | Clones a repo into an isolated directory for scraping, with execution disabled. Prints the revision to record and the files to read first. |
+| `validate-skills.ps1` | Checks every skill against the Agent Skills spec — frontmatter fields, name/description limits, body length, reference depth. Exits 1 on failure, so it can gate a commit. |
 
 `scripts/sync-skills.ps1` links every `skills/*/` into `~/.claude/skills/`. It refuses to
 overwrite a real directory, repoints stale links, and takes `-Prune` to clean up links
