@@ -17,10 +17,16 @@ up on its next start — there are no copies to drift.
 | `git-pr-workflow` | Before committing, pushing, opening a PR, or merging |
 | `skill-intake` | A source is handed over to be scraped and installed as a new skill |
 | `karpathy-guidelines` | Before and during any non-trivial implementation, refactor, bug fix, or review |
+| `frontend-design` | Visual design direction when building or reshaping UI *(vendored, Apache 2.0)* |
+| `webapp-testing` | Driving a local web app with Playwright to verify or debug it *(vendored, Apache 2.0)* |
 
 Skills load on description match — Claude reads the `description` in the frontmatter and
 invokes the skill when the work fits. There is no need to name one explicitly, though
 `/nextjs-supabase` works if you want to force it.
+
+Skills marked *vendored* were copied from another repo rather than written here. They are
+byte-identical to upstream, do not track it, and each carries its own `LICENSE.txt` and
+`UPSTREAM.md`. See [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Intake: turning a source into a skill
 
