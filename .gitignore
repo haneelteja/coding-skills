@@ -1,0 +1,16 @@
+# Logs written into the project by tooling, not source
+logs/
+
+# Never commit secrets
+.env
+.env.*
+!.env.example
+
+# Scratch space for scraped sources - these are untrusted copies, not source
+tmp/
+scratch/
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store

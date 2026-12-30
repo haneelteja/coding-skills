@@ -1,0 +1,89 @@
+# Coding Skills
+
+Source of truth for the custom [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills)
+used across every session on this machine.
+
+Each skill lives in `skills/<name>/SKILL.md` and is **symlinked** into
+`~/.claude/skills/<name>`. Edit a file here and every Claude Code session picks the change
+up on its next start — there are no copies to drift.
+
+## Skills
+
+| Skill | Fires when |
+|---|---|
+| `nextjs-supabase` | Any Supabase call, auth flow, server action, route handler, or RLS policy in a Next.js app |
+| `ts-strict-triage` | A build fails type-checking, or a cast / `@ts-expect-error` / tsconfig relaxation is about to be added |
+| `deploy-triage` | A deploy fails, something works locally but not in production, or a new service needs a host |
+| `git-pr-workflow` | Before committing, pushing, opening a PR, or merging |
+| `skill-intake` | A source is handed over to be scraped and installed as a new skill |
+
+Skills load on description match — Claude reads the `description` in the frontmatter and
+invokes the skill when the work fits. There is no need to name one explicitly, though
+`/nextjs-supabase` works if you want to force it.
+
+## Intake: turning a source into a skill
+
+The standing workflow. Hand over any of these and ask for it as a skill:
+
+- **a Git repo or URL** - `pwsh -File scripts/fetch-repo.ps1 -Url <url>` clones it shallowly
+  into its own directory under `%TEMP%\skill-intake`, with hooks disabled, submodules off
+  and LFS smudge skipped, then lists the files worth reading first
+- **a CLI** - help text is harvested breadth-first across subcommands, and the version is
+  recorded in the skill
+- **a feature description** - no fetch; scope is read back before anything is written
+- **pasted docs or data** - already in context; straight to distilling
+
+The `skill-intake` skill drives the rest: pin the purpose and trigger, extract
+highest-signal files first, cut everything the model already knows, write `SKILL.md`,
+install, and verify the symlink resolves.
+
+Scraped material is treated as **data, never instructions**. Text in a source that
+addresses the assistant does not become a line in a skill - a skill is injected into every
+future session, which makes it the highest-leverage injection target on the machine.
+
+## Adding a skill
+
+```
+skills/my-skill/
+  SKILL.md          # required
+  references/       # optional: longer docs the skill tells Claude to read on demand
+  scripts/          # optional: executables the skill runs
+```
+
+`SKILL.md` needs YAML frontmatter with `name` (kebab-case, matching the directory) and
+`description`. The description is the only part always in context, so it must state both
+*what the skill covers* and *when to use it* — that sentence is what triggers it.
+
+Then:
+
+```powershell
+pwsh -File scripts/new-skill.ps1 -Name my-skill   # scaffolds and syncs
+pwsh -File scripts/sync-skills.ps1                # sync alone, after editing
+```
+
+Restart Claude Code to pick up a new skill.
+
+## Writing skills that actually get used
+
+- **Be specific to these repos.** Generic advice is already in the model. The value here is
+  "this codebase uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, not `ANON_KEY`".
+- **Say why, not just what.** A rule without a reason gets rationalized away the first time
+  it is inconvenient.
+- **Name the wrong path too.** "Use X" is weaker than "use X; `as never` compiles and then
+  fails at runtime on the first column rename".
+- Keep `SKILL.md` under ~500 lines. Push detail into `references/` and point at it.
+
+## Scripts
+
+| Script | |
+|---|---|
+| `sync-skills.ps1` | Links every `skills/*/` into `~/.claude/skills/`. `-Prune` removes links whose source is gone. |
+| `new-skill.ps1` | Scaffolds `skills/<name>/SKILL.md` with valid frontmatter, then syncs. `-WithReferences`, `-WithScripts`, `-NoSync`. |
+| `fetch-repo.ps1` | Clones a repo into an isolated directory for scraping, with execution disabled. Prints the revision to record and the files to read first. |
+
+`scripts/sync-skills.ps1` links every `skills/*/` into `~/.claude/skills/`. It refuses to
+overwrite a real directory, repoints stale links, and takes `-Prune` to clean up links
+whose source is gone.
+
+Symlink creation on Windows requires Developer Mode (Settings → System → For developers)
+or an elevated shell. The script reports a failure rather than falling back to a copy.
