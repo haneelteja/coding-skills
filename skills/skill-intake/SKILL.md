@@ -108,15 +108,30 @@ description: What it covers, then when to use it - the triggering conditions, in
 ---
 ```
 
-The `description` is the whole ballgame: it is the only part always in context, so it is
-what decides whether the skill ever loads. Write it in the third person, name the concrete
-nouns a user would actually type, and state the trigger explicitly ("Use when…"). A vague
-description produces a skill that is installed and never fires.
+The binding rules are in the Agent Skills spec. **Read `references/spec.md`** before
+writing frontmatter; the ones that bite most often:
+
+- `name` must match the parent directory exactly, is 1-64 chars, and allows only `a-z`,
+  `0-9` and single hyphens — no leading, trailing or doubled hyphen.
+- `description` is capped at **1024 characters**.
+- Only `name`, `description`, `license`, `compatibility`, `metadata` and `allowed-tools`
+  are defined fields. **`version` is not a top-level field** — it goes inside `metadata`.
+- Record the source's version with `metadata.version` or in a Source section, not as a
+  top-level key.
+
+The `description` is the whole ballgame: `name` and `description` are the only parts loaded
+at startup, so the description is the sole basis on which the skill is ever selected. Write
+it in the third person, name the concrete nouns a user would actually type, and state the
+trigger explicitly ("Use when…"). The spec's own contrast: *"Extracts text and tables from
+PDF files, fills PDF forms… Use when working with PDF documents or when the user mentions
+PDFs, forms, or document extraction"* beats *"Helps with PDFs."*
 
 Body rules:
-- Under ~500 lines. Past that, split detail into `references/<topic>.md` and point at it
-  from the body: *"For the full flag table, read `references/flags.md`."* Claude loads
-  those on demand, so the main file stays cheap.
+- Under **500 lines**, and under ~5000 tokens — both spec recommendations. The body is paid
+  for on every activation; a `references/` file only when actually opened.
+- Past that, split detail into `references/<topic>.md` and point at it from the body:
+  *"For the full flag table, read `references/flags.md`."* Relative paths from the skill
+  root, and **one level deep** — the spec warns against nested reference chains.
 - Executable helpers go in `scripts/` inside the skill directory.
 - Short sections, concrete code, no preamble. It is read by a model mid-task, not by a
   person at leisure.
@@ -125,13 +140,16 @@ Body rules:
 
 ```powershell
 pwsh -File scripts/new-skill.ps1 -Name <name>    # scaffolds, if not already created
+pwsh -File scripts/validate-skills.ps1           # check it against the spec
 pwsh -File scripts/sync-skills.ps1               # symlinks into ~/.claude/skills
 ```
 
 Then confirm, do not assume:
 
-- `~/.claude/skills/<name>/SKILL.md` resolves through the symlink.
-- Frontmatter `name` matches the directory exactly.
+- `validate-skills.ps1` passes — name matches directory, lengths within spec, body under
+  500 lines, references one level deep.
+- `~/.claude/skills/<name>/SKILL.md` resolves through the symlink, and so does anything in
+  `references/`.
 - The skill appears in the session's skill list (it loads on next session start; in this
   session the harness may surface it immediately).
 
@@ -158,6 +176,7 @@ this the highest-leverage prompt-injection target on the machine.
 - [ ] Source fetched into an isolated directory, hooks disabled
 - [ ] Version of the source recorded in the skill
 - [ ] Only decision-changing content survived; generic advice cut
-- [ ] `name` matches directory; `description` names concrete triggers
+- [ ] `name` matches directory; `description` names concrete triggers and is under 1024 chars
+- [ ] `validate-skills.ps1` passes
 - [ ] Under 500 lines, with overflow in `references/`
 - [ ] Synced, symlink verified, trigger conditions reported to the user

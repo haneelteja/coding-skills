@@ -17,8 +17,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# Agent Skills spec: 1-64 chars, a-z/0-9/hyphen, no leading, trailing or doubled hyphen.
 if ($Name -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$') {
     throw "Name must be kebab-case (lowercase letters, digits, single hyphens): got '$Name'"
+}
+if ($Name.Length -gt 64) {
+    throw "Name is $($Name.Length) chars; the spec caps it at 64"
 }
 
 $root  = Split-Path -Parent $PSScriptRoot
@@ -32,6 +36,9 @@ if ($WithScripts)    { New-Item -ItemType Directory -Path (Join-Path $dir 'scrip
 
 if (-not $Description) {
     $Description = "TODO: what this covers, then the conditions that should trigger it. Use when ..."
+}
+if ($Description.Length -gt 1024) {
+    throw "Description is $($Description.Length) chars; the spec caps it at 1024"
 }
 
 @"
