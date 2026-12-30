@@ -19,6 +19,8 @@ up on its next start — there are no copies to drift.
 | `karpathy-guidelines` | Before and during any non-trivial implementation, refactor, bug fix, or review |
 | `frontend-design` | Visual design direction when building or reshaping UI *(vendored, Apache 2.0)* |
 | `webapp-testing` | Driving a local web app with Playwright to verify or debug it *(vendored, Apache 2.0)* |
+| `humanizer` | Editing prose that carries AI tells — staged openers, forced triads, sales language *(vendored, MIT)* |
+| `constraint-driven-development` | No written quality bar, or an agent silencing checks to reach green *(vendored, MIT)* |
 
 Skills load on description match — Claude reads the `description` in the frontmatter and
 invokes the skill when the work fits. There is no need to name one explicitly, though
