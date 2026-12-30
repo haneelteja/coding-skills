@@ -1,0 +1,8 @@
+# Normalise in the repo; check out with the line ending each tool actually wants.
+* text=auto eol=lf
+
+# PowerShell is happiest with CRLF on Windows, and some older hosts require it.
+*.ps1 text eol=crlf
+
+# Skills are read by Claude, not by Windows tooling - keep them LF everywhere.
+*.md text eol=lf
