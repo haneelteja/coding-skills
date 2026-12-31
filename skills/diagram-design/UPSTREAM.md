@@ -6,9 +6,26 @@
 - Licence:  MIT, Copyright (c) 2025 Cathryn Lavery (LICENSE.txt, the repo's own file)
 - Path:     `skills/diagram-design/` (skill version 2.6, per its own frontmatter metadata)
 
-Every file under `skills/diagram-design/` is byte-identical to upstream: 272 of them, about
-7 MB - `SKILL.md`, 80 reference documents, 263 example and template HTML files, and 12
-Python helpers. Only this file, `LICENSE.txt` and `THIRD_PARTY_LICENSES.md` were added.
+All 355 files under `skills/diagram-design/` were copied unedited: `SKILL.md`, 80 reference
+documents, 263 example and template HTML files, and 12 Python helpers, about 7 MB. Only this
+file, `LICENSE.txt` and `THIRD_PARTY_LICENSES.md` were added.
+
+**On "byte-identical", precisely.** The checked-out files match upstream exactly, and 348 of
+the 355 committed blobs hash the same as upstream's. Seven differ, in line terminators only:
+
+```
+assets/example-bar-dark.html        assets/example-gantt-dark.html
+assets/example-datalake-dark.html   assets/example-line-dark.html
+assets/example-datalake-full.html   assets/example-scatter-dark.html
+assets/example-datalake.html
+```
+
+Upstream stores those seven with CRLF and the other 348 with LF - its own `.gitattributes`
+pins only `SKILL.md`, so the seven are an inconsistency there rather than a choice. This
+repo pins LF for everything (commit `4d8c651`), so they were normalised on commit. Strip
+`\r` and the text is identical; nothing was edited. The repo-wide LF pin was kept rather
+than carved out for them, because preserving an accidental CRLF in seven files is not worth
+reintroducing the diff churn that pin exists to prevent.
 
 This is by far the largest skill here, and the only one that ships working code rather than
 prose. Both facts are the point of the sections below.

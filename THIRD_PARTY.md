@@ -54,8 +54,10 @@ byte-identical; `LICENSE.txt` and `UPSTREAM.md` are the only additions.
 - `skills/diagram-design/` —
   [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) @
   `faa9d4f`, Copyright (c) 2025 Cathryn Lavery. All 355 files of the skill directory,
-  byte-identical: `SKILL.md`, 80 references, 263 example and template HTML files, and 12
-  Python helpers (~7 MB). **Upstream's `THIRD_PARTY_LICENSES.md` is carried in as well**,
+  copied unedited: `SKILL.md`, 80 references, 263 example and template HTML files, and 12
+  Python helpers (~7 MB). The checked-out files match upstream exactly; seven committed
+  blobs differ in line terminators alone, because upstream stores those seven as CRLF and
+  this repo pins LF — see that skill's `UPSTREAM.md`. **Upstream's `THIRD_PARTY_LICENSES.md` is carried in as well**,
   because the skill bundles Tabler Icons (MIT), Simple Icons (CC0), log-z/logos (MIT) and
   an Instrument Serif outline (OFL 1.1); the MIT text alone would under-attribute them.
   Brand marks in its icon set remain their owners' trademarks and imply no endorsement.
