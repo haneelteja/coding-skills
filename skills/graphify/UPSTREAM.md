@@ -7,7 +7,11 @@
             (LICENSE.txt, LICENSE-MIT.txt, NOTICE.txt, all as upstream ships them)
 - CLI:      graphifyy 0.9.139, installed with `uv tool install graphifyy`
 
-`SKILL.md` and `references/` are byte-identical to upstream. Only this file and the
+`SKILL.md` and `references/` are byte-identical to upstream. Copying them on Windows
+yields CRLF working-tree files, so committing them prints "CRLF will be replaced by LF"
+warnings; that is this repo's `.gitattributes` normalising them back to the LF bytes
+upstream itself stores, and `git show HEAD:...` matches upstream's blob exactly. The
+warnings are expected on a re-sync and are not a sign of modification. Only this file and the
 licence files were added, so Apache-2.0 section 4(b) does not apply and a re-sync stays
 a copy rather than a merge.
 
