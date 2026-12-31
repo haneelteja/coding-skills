@@ -97,7 +97,7 @@ Restart Claude Code to pick up a new skill.
 | `sync-skills.ps1` | Links every `skills/*/` into `~/.claude/skills/`. Repoints stale links, refuses to overwrite a real directory, and `-Prune` removes links whose source is gone. |
 | `new-skill.ps1` | Scaffolds `skills/<name>/SKILL.md` with valid frontmatter, then syncs. `-WithReferences`, `-WithScripts`, `-NoSync`. |
 | `fetch-repo.ps1` | Clones a repo into an isolated directory for scraping, with execution disabled. Prints the revision to record and the files to read first. |
-| `validate-skills.ps1` | Checks every skill against the Agent Skills spec — frontmatter fields, name/description limits, body length, reference depth. Exits 1 on failure, so it can gate a commit. |
+| `validate-skills.ps1` | Checks every skill against the Agent Skills spec. **Fails** only on what the spec actually constrains: a missing or malformed `name` (including one that does not match its directory), a missing `description`, and the 64 / 1024 / 500-character limits. **Warns** on what the spec leaves open — a body over 500 lines, references more than one level deep, and any top-level field it does not define, since the spec neither forbids nor rejects those and real skills carry host fields like `argument-hint`. Exits 1 on a failure only, so it can gate a commit without tripping on a host extension. |
 
 Symlink creation on Windows requires Developer Mode (Settings → System → For developers)
 or an elevated shell. The script reports a failure rather than falling back to a copy.
