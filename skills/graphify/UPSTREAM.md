@@ -53,20 +53,28 @@ later reshuffles every community and forces a full relabel, so switch only delib
 
 ## Known deviations
 
-### The rg cross-check does not run on this machine
+### `callers` leans on the rg cross-check far more than the graph
 
-`SKILL.md` line 798 states that `callers` "already runs an rg cross-check for every name
-it prints ... so do not grep again to confirm". On this machine it does not. `rg` here is
-a shell function Claude Code injects into Bash, wrapping its own bundled binary; it is not
-an executable on PATH, and `shutil.which('rg')` -- what graphify looks for -- returns
-`None`. Every `callers` run therefore ends with:
+Ripgrep 16.0.0 was installed with `scoop install ripgrep` on 2026-12-31, so the cross-check
+`SKILL.md` line 798 describes now runs; `shutil.which('rg')` resolves to
+`~/scoop/shims/rg.EXE`. Before that, `rg` here was only a shell function Claude Code
+injects into Bash, which `shutil.which` cannot see, and every `callers` run degraded to
+graph-only with a one-line note.
 
-    note: rg cross-check skipped (ripgrep not installed); graph callers may under-report
+Turning it on showed the graph's call edges are thin on TypeScript. Measured on 158 real
+files from DataConveyr's web app:
 
-So `callers` output here is graph-only and can miss call sites, and the skill's
-"do not grep again to confirm" does not hold. Verify a `callers` result with Grep when it
-matters, until a real ripgrep binary is on PATH (`winget install BurntSushi.ripgrep.MSVC`
-would fix it properly, and was not installed as part of this).
+- `callers createSupabaseServer`: graph edges found 1 call site; rg found 6 more with no
+  graph edge -- 7 real sites, 1 from the graph.
+- `callers api`: graph edges found none; rg found 30 lines, of which 26 are genuine calls
+  (4 are doc comments mentioning `api()`). An independent `grep -rE '(await |= )api\('`
+  counts 25 real call sites.
+
+So on this stack the cross-check is doing most of the work, not confirming it, and
+`await api(...)` style calls largely do not become graph edges. Read `callers` output as
+graph edges **plus** a textual sweep, and remember the rg half can include comments and
+strings. Do not treat a `callers` result with no "graph-miss" section as proof a symbol is
+uncalled unless rg actually ran.
 
 ### SKILL.md is over the recommended body length
 
