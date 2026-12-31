@@ -1,6 +1,6 @@
 ---
 name: tdd-workflow
-description: Test-driven development for these repos - what earns a test and what does not, choosing a runner (node --test, Vitest), testing Next.js App Router code and Supabase calls without a local Docker stack, proving multi-tenant RLS isolation, and reproducing a bug as a failing test before fixing it. Use when writing or fixing a test, adding a test runner to a project with none, fixing a reported bug, or changing logic that handles money, auth, tenancy, or parsing.
+description: Test mechanics for this machine and these repos - what earns a test here, choosing and running a runner (node --test, Vitest), testing Next.js App Router code, stubbing Supabase calls, proving multi-tenant RLS isolation against the local stack, and what Playwright is actually installed. Use when adding a test runner to a project that has none, writing or fixing a test that touches Next.js, Supabase or tenant isolation, or deciding whether a change to money, auth, tenancy or parsing needs a test. For the red-green discipline itself - seams, what a good test is, mocking - use the `tdd` skill instead.
 ---
 
 # Test-driven development
@@ -40,15 +40,13 @@ would I find out?"** If the honest answer is "a customer tells me", write the te
 
 ## The loop
 
-1. **Write the failing test first, and watch it fail.** A test that has never failed has
-   not been shown to test anything. Half of "my tests pass" is a typo'd import or a
-   `describe` with no body.
-2. **Write the smallest code that passes it.** Not the general case. Not the abstraction
-   you can already see. The next test is what earns the abstraction.
-3. **Refactor with the test green**, running it as you go.
-4. Repeat for the next behaviour, not the next function.
+The red-green discipline lives in the [[tdd]] skill: agreeing seams before writing a test,
+what a good test is, the anti-patterns, and the rule that refactoring belongs to review
+rather than the loop. Read it there rather than twice.
 
-Step 1 is the one that gets skipped, and skipping it is what makes a suite worthless.
+One thing worth repeating because it is the step that gets skipped: **watch the first test
+fail.** A test that has never failed has not been shown to test anything, and half of "my
+tests pass" is a typo'd import or a `describe` with no body.
 
 ## Picking a runner
 
@@ -187,14 +185,16 @@ form that runs.
 
 ## Anti-patterns
 
-- **Tests written after the fact that have never failed.** Break the implementation on
-  purpose once and confirm the test goes red.
-- **Asserting on the mock.** `expect(mockFn).toHaveBeenCalled()` tests your wiring, not
-  your behaviour. Assert on the value returned or the state changed.
+[[tdd]] carries the general list - implementation-coupled, tautological, mock drift,
+horizontal slicing. These are the ones that bite in a Next.js and Supabase codebase
+specifically:
+
 - **One test with twenty assertions.** The first failure hides the rest. One behaviour per
   test, named for the behaviour.
 - **Snapshot tests of whole components.** They fail on every cosmetic change and get
   re-recorded without being read, which trains you to ignore red.
 - **Chasing a coverage number.** See "What earns a test".
 - **Tests that need network, time of day, or each other's leftovers.** A suite that fails
-  intermittently is a suite that gets ignored.
+  intermittently is a suite that gets ignored. The local Supabase stack makes this easy to
+  get wrong: without `supabase db reset` between runs, one test's rows become the next
+  test's fixtures.

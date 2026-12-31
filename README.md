@@ -21,6 +21,14 @@ up on its next start — there are no copies to drift.
 | `webapp-testing` | Driving a local web app with Playwright to verify or debug it *(vendored, Apache 2.0)* |
 | `humanizer` | Editing prose that carries AI tells — staged openers, forced triads, sales language *(vendored, MIT)* |
 | `constraint-driven-development` | No written quality bar, or an agent silencing checks to reach green *(vendored, MIT)* |
+| `tdd-workflow` | Adding a test runner, or testing Next.js, Supabase or tenant isolation on this machine |
+| `graphify` | Any question about a codebase's structure — what calls what, blast radius, where a thing lives *(vendored, Apache 2.0 + MIT)* |
+| `ponytail` | Before writing code, to take the smallest change that fully solves the task *(vendored, MIT)* |
+| `ponytail-debt` | Collecting deferred `shortcut:` comments into a ledger *(vendored, MIT)* |
+| `tdd` | The red-green discipline itself — seams, what a good test is, mocking *(vendored, MIT)* |
+| `writing-for-agents` | Writing or editing a skill, `CLAUDE.md`, or any doc an agent reads *(vendored, MIT)* |
+| `diagnosing-bugs` | A hard bug or performance regression that needs a reproduction loop before a hypothesis *(vendored, MIT)* |
+| `codebase-design` | Designing a module's interface, or deciding where a seam goes *(vendored, MIT)* |
 
 Skills load on description match — Claude reads the `description` in the frontmatter and
 invokes the skill when the work fits. There is no need to name one explicitly, though
