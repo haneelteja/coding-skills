@@ -77,10 +77,15 @@ foreach ($skill in Get-ChildItem -Path $dir -Directory | Sort-Object Name) {
             $keys = $fm | Where-Object { $_ -match '^[^\s#][^:]*:' } |
                           ForEach-Object { ($_ -split ':', 2)[0].Trim() }
 
+            # The spec defines six fields and says metadata holds "additional properties not
+            # defined by the Agent Skills spec", but it never forbids other top-level keys and
+            # never says a validator should reject one. Real skills carry host fields the spec
+            # does not list, such as Claude Code's argument-hint, so an unrecognised key is
+            # reported and not failed. Checked at agentskills.io/specification, 2026-12-31.
             foreach ($k in $keys) {
                 if ($k -notin $known) {
-                    if ($k -eq 'version') { $fail.Add("'version' is not a top-level field - move it under metadata") }
-                    else { $fail.Add("unknown frontmatter field '$k'") }
+                    if ($k -eq 'version') { $warn.Add("'version' is not a defined field - metadata is where the spec puts extra properties") }
+                    else { $warn.Add("frontmatter field '$k' is not defined by the spec (host extension?)") }
                 }
             }
 

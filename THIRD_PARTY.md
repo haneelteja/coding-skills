@@ -12,6 +12,16 @@ and is unmodified — see each skill's `UPSTREAM.md`.
 - `skills/frontend-design/`
 - `skills/webapp-testing/`
 
+Vendored verbatim from [`Graphify-Labs/graphify`](https://github.com/Graphify-Labs/graphify)
+@ `ceb04c7`, copied 2026-12-31. Apache-2.0, Copyright 2026 Safi Shamsi and the Graphify
+contributors, with MIT retained for portions contributed before that repo's relicensing. It
+ships a `NOTICE` file, so `LICENSE.txt`, `LICENSE-MIT.txt` and `NOTICE.txt` are all carried
+as Apache-2.0 section 4(d) requires.
+
+- `skills/graphify/` — `SKILL.md` and `references/` unmodified. Its CLI is installed
+  separately as `graphifyy` via `uv`; upstream's hooks were deliberately not installed, see
+  that skill's `UPSTREAM.md`.
+
 ## MIT
 
 Vendored verbatim, each with the upstream repo-root `LICENSE` copied in as `LICENSE.txt`
@@ -23,6 +33,13 @@ byte-identical; `LICENSE.txt` and `UPSTREAM.md` are the only additions.
 - `skills/constraint-driven-development/` —
   [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) @ `abeb209`,
   Copyright (c) 2025 Addy Osmani. One of 26 skills in that repo; the rest were left out.
+
+- `skills/ponytail/` and `skills/ponytail-debt/` —
+  [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) @ `c018488`,
+  Copyright (c) 2026 DietrichGebert. Two of 7 skills in that repo; the other five duplicate
+  `/code-review`, `/simplify`, `/ship` and `/steward`, or only print upstream's own
+  benchmark figures. The plugin, its three lifecycle hooks and its per-session cost and
+  token recording were not installed.
 
 From [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills)
 @ `2c60614`, by forrestchang. MIT is declared in that repo's `package.json` and plugin

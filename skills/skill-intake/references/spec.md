@@ -18,6 +18,14 @@ Six fields are defined. Anything else is not part of the spec.
 | `metadata` | no | map of string keys to string values; for client-specific extras |
 | `allowed-tools` | no | space-separated pre-approved tools, e.g. `Bash(git:*) Read`. **Experimental**, support varies |
 
+**Other top-level fields are not addressed.** The spec defines these six and says `metadata`
+is where clients "store additional properties not defined by the Agent Skills spec", but it
+never forbids another top-level key and never says a validator should reject one. Real skills
+do carry host fields it does not list -- Claude Code's `argument-hint`, for one. So treat an
+unrecognised key as worth reporting, not as invalid; `validate-skills.ps1` warns rather than
+fails. Verified at agentskills.io/specification on 2026-12-31; the page carries no version or
+date, so re-check it rather than trusting this line indefinitely.
+
 Two traps:
 
 - **`version` is not a top-level field.** It is only ever a key inside `metadata`, and the
