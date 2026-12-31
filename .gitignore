@@ -6,6 +6,11 @@ logs/
 .env.*
 !.env.example
 
+# Generated knowledge graphs. Rebuilt whole on every `graphify update`, so committing
+# one means a full-file diff each time. Upstream suggests committing it to share context
+# with a team - drop this line if that is ever wanted here.
+graphify-out/
+
 # Scratch space for scraped sources - these are untrusted copies, not source
 tmp/
 scratch/
