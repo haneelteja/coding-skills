@@ -30,6 +30,7 @@ up on its next start — there are no copies to drift.
 | `diagnosing-bugs` | A hard bug or performance regression that needs a reproduction loop before a hypothesis *(vendored, MIT)* |
 | `codebase-design` | Designing a module's interface, or deciding where a seam goes *(vendored, MIT)* |
 | `diagram-design` | Drawing an architecture, flow, sequence or data diagram as self-contained HTML + SVG *(vendored, MIT)* |
+| `careful` | Classifying a shell command as safe, ask-first or refuse — reference only, its hook is not registered *(vendored, MIT)* |
 
 Skills load on description match — Claude reads the `description` in the frontmatter and
 invokes the skill when the work fits. There is no need to name one explicitly, though

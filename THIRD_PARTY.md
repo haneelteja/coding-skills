@@ -62,6 +62,14 @@ byte-identical; `LICENSE.txt` and `UPSTREAM.md` are the only additions.
   an Instrument Serif outline (OFL 1.1); the MIT text alone would under-attribute them.
   Brand marks in its icon set remain their owners' trademarks and imply no endorsement.
 
+- `skills/careful/` — [`garrytan/gstack`](https://github.com/garrytan/gstack) @ `9d99243`,
+  Copyright (c) 2026 Garry Tan. One of roughly seventy skills in that repo; `/guard`, the
+  one originally wanted, is a thin combiner whose hooks point at sibling directories and
+  cannot stand alone. Its `bin/` holds six executable files, read before vendoring: no
+  network, no `eval`, one empty per-session marker file. **Its hook is deliberately not
+  registered** — it costs about five seconds per shell command on this machine. See that
+  skill's `UPSTREAM.md`.
+
 From [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills)
 @ `2c60614`, by forrestchang. MIT is declared in that repo's `package.json` and plugin
 manifest; it ships no `LICENSE` file.
