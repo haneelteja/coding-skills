@@ -93,12 +93,14 @@ logic is in the wrong place.
 
 ## Supabase, without a local stack
 
-**`supabase start` does not work on this machine.** Docker Desktop is installed but the
-daemon fails to start (verified: `Error response from daemon: Docker Desktop is unable to
-start`). Until that is fixed, the local Supabase stack is not an option, so do not write
-test setup that assumes it.
+**`supabase start` works on this machine**, verified end to end on 2026-12-31: twelve
+containers, PostgreSQL 17.12 answering, the REST API returning 200. One caveat - Docker
+Desktop's `com.docker.service` is `StartType: Manual` and does not start on its own, so
+after a reboot the daemon is dead until it is started with admin rights. The whole stack
+costs roughly 3 GB of commit on top of an idle VM, which is affordable but not free on a
+15.7 GB machine.
 
-That leaves two approaches, and the right one depends on what you are testing:
+Two approaches, and the right one depends on what you are testing:
 
 **Testing your logic, not Supabase** - the common case. Keep the query in a thin function,
 pass the client in, and hand it a stub in the test:
@@ -117,9 +119,17 @@ Now the test supplies a fake `db` and asserts on what the function does with the
 the totals, the grouping, the empty case, the error path. No network, milliseconds.
 
 **Testing RLS itself** - stubs cannot do this, because RLS is enforced by Postgres, not by
-your code. This needs a real database. Use a **separate Supabase project kept for tests**,
-never the production one, with its credentials in `.env.test` (git-ignored, like every
-other env file - see `git-pr-workflow`).
+your code. This needs a real database, so use the local stack: `supabase start`, then point
+the test at the printed `API_URL` and `PUBLISHABLE_KEY`. It is disposable, it costs nothing,
+and `supabase db reset` gives every run a clean slate.
+
+If the local stack is genuinely unavailable, the fallback is a **separate Supabase project
+kept for tests** - never the production one - with its credentials in `.env.test`
+(git-ignored, like every other env file; see `git-pr-workflow`).
+
+To cut the footprint, `supabase start -x studio,imgproxy,realtime,vector` skips what an RLS
+test does not need. `vector` is only the log shipper, and it flaps on this machine without
+affecting the database.
 
 ## Proving tenant isolation
 

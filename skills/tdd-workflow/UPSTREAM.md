@@ -40,8 +40,12 @@ Other reasons the upstream version was unsuitable, recorded so this is not re-li
   to decide what earns a test.
 - **Grounded in this machine's verified state**, checked on 2026-12-31:
   - `node --test` passes and `--experimental-test-coverage` prints a table (Node 24.13.0).
-  - Docker Desktop's daemon fails to start, so `supabase start` is unavailable and the
-    skill does not assume a local Supabase stack.
+  - Docker Desktop's daemon failed to start, so the skill first shipped assuming no local
+    Supabase stack. **Fixed later the same day**: the blocker was `com.docker.service`
+    being stopped, and `supabase start` is now verified working (12 containers,
+    PostgreSQL 17.12, REST 200). The Supabase section was corrected accordingly. See
+    the `project-docker-desktop` memory - the service is still `Manual`, so it needs an
+    elevated start after each reboot.
   - Python Playwright is installed with Chromium; Node `@playwright/test` is not.
 - **Adds multi-tenant RLS isolation**, which upstream does not cover, because a silent
   cross-tenant leak is the costliest failure mode in a multi-tenant Supabase app and
