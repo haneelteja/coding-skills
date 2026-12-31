@@ -51,6 +51,15 @@ byte-identical; `LICENSE.txt` and `UPSTREAM.md` are the only additions.
   only executable file vendored anywhere in this repo; it was read in full first and does
   nothing but prompt on a terminal.
 
+- `skills/diagram-design/` —
+  [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) @
+  `faa9d4f`, Copyright (c) 2025 Cathryn Lavery. All 355 files of the skill directory,
+  byte-identical: `SKILL.md`, 80 references, 263 example and template HTML files, and 12
+  Python helpers (~7 MB). **Upstream's `THIRD_PARTY_LICENSES.md` is carried in as well**,
+  because the skill bundles Tabler Icons (MIT), Simple Icons (CC0), log-z/logos (MIT) and
+  an Instrument Serif outline (OFL 1.1); the MIT text alone would under-attribute them.
+  Brand marks in its icon set remain their owners' trademarks and imply no endorsement.
+
 From [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills)
 @ `2c60614`, by forrestchang. MIT is declared in that repo's `package.json` and plugin
 manifest; it ships no `LICENSE` file.

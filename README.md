@@ -29,6 +29,7 @@ up on its next start — there are no copies to drift.
 | `writing-for-agents` | Writing or editing a skill, `CLAUDE.md`, or any doc an agent reads *(vendored, MIT)* |
 | `diagnosing-bugs` | A hard bug or performance regression that needs a reproduction loop before a hypothesis *(vendored, MIT)* |
 | `codebase-design` | Designing a module's interface, or deciding where a seam goes *(vendored, MIT)* |
+| `diagram-design` | Drawing an architecture, flow, sequence or data diagram as self-contained HTML + SVG *(vendored, MIT)* |
 
 Skills load on description match — Claude reads the `description` in the frontmatter and
 invokes the skill when the work fits. There is no need to name one explicitly, though
@@ -37,6 +38,13 @@ invokes the skill when the work fits. There is no need to name one explicitly, t
 Skills marked *vendored* were copied from another repo rather than written here. They are
 byte-identical to upstream, do not track it, and each carries its own `LICENSE.txt` and
 `UPSTREAM.md`. See [THIRD_PARTY.md](THIRD_PARTY.md).
+
+Two of them ship executables, both read before they were vendored.
+`diagnosing-bugs/scripts/hitl-loop.template.sh` only prompts on a terminal.
+`diagram-design/scripts/` holds twelve Python helpers; eleven are local checkers,
+importers and exporters, but **`report_issue.py --submit` files a GitHub issue against
+its upstream repo using this machine's `gh` credentials** — the only outward-facing
+action in any skill here. Ask before running it with `--submit`.
 
 ## Intake: turning a source into a skill
 
