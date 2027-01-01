@@ -46,7 +46,7 @@ This is a skills repo, not a whole Claude Code setup. It does not carry
 | `deploy-triage` | A deploy fails, something works locally but not in production, or a new service needs a host |
 | `git-pr-workflow` | Before committing, pushing, opening a PR, or merging |
 | `skill-intake` | A source is handed over to be scraped and installed as a new skill |
-| `karpathy-guidelines` | Before and during any non-trivial implementation, refactor, bug fix, or review |
+| `karpathy-guidelines` | Before and during any non-trivial implementation, refactor, bug fix, or review *(partly upstream, MIT)* |
 | `frontend-design` | Visual design direction when building or reshaping UI *(vendored, Apache 2.0)* |
 | `webapp-testing` | Driving a local web app with Playwright to verify or debug it *(vendored, Apache 2.0)* |
 | `humanizer` | Editing prose that carries AI tells — staged openers, forced triads, sales language *(vendored, MIT)* |
@@ -69,6 +69,12 @@ invokes the skill when the work fits. There is no need to name one explicitly, t
 Skills marked *vendored* were copied from another repo rather than written here. They are
 byte-identical to upstream, do not track it, and each carries its own `LICENSE.txt` and
 `UPSTREAM.md`. See [THIRD_PARTY.md](THIRD_PARTY.md).
+
+`karpathy-guidelines` is marked *partly upstream* because it fits neither column: its
+`references/examples.md` is a verbatim copy, and its `SKILL.md` keeps upstream's wording
+for principles 1–4 and the anti-pattern table, while the rest is written here. It carries
+no `LICENSE.txt` — the source repo declares MIT in its `package.json` and plugin manifest
+but ships no licence file.
 
 Two of them ship executables, both read before they were vendored.
 `diagnosing-bugs/scripts/hitl-loop.template.sh` only prompts on a terminal.
