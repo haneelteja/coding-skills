@@ -7,6 +7,36 @@ Each skill lives in `skills/<name>/SKILL.md` and is **symlinked** into
 `~/.claude/skills/<name>`. Edit a file here and every Claude Code session picks the change
 up on its next start — there are no copies to drift.
 
+## Install on another machine
+
+Nothing here is hardcoded: `sync-skills.ps1` derives the repo and home paths at runtime,
+so clone it anywhere and no file needs editing.
+
+```powershell
+git clone https://github.com/haneelteja/coding-skills.git
+pwsh -File coding-skills/scripts/sync-skills.ps1
+pwsh -File coding-skills/scripts/validate-skills.ps1   # expect 0 failed; warnings are advisory
+```
+
+Restart Claude Code to pick the skills up. Windows needs PowerShell 7 and the right to
+create symlinks — Developer Mode (Settings → System → For developers) or an elevated
+shell. On macOS and Linux the same command should work, since pwsh's `New-Item -ItemType
+SymbolicLink` and `$HOME` are cross-platform, but that is untested here; the fallback is
+`for d in skills/*/; do ln -sfn "$(realpath "$d")" ~/.claude/skills/; done`.
+
+Four skills want tooling this repo does not carry:
+
+| Skill | Needs | Without it |
+|---|---|---|
+| `graphify` | `uv tool install graphifyy` **and ripgrep** | Runs, but `callers` degrades silently and says nothing — install both or neither |
+| `webapp-testing` | `pip install playwright && playwright install chromium` | Unusable |
+| `diagram-design` | Python 3; Playwright only for PNG and PDF export | Degrades gracefully and reports "not visually reviewed" |
+| `careful` | python3, node or bun — any one of the three | Only matters if run by hand; its hook is deliberately unregistered |
+
+This is a skills repo, not a whole Claude Code setup. It does not carry
+`~/.claude/CLAUDE.md`, `settings.json` and its hooks, claude-mem, or the `hallmark` and
+`impeccable` plugins — those are installed separately.
+
 ## Skills
 
 | Skill | Fires when |
