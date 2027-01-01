@@ -76,8 +76,9 @@ manifest; it ships no `LICENSE` file.
 
 - `skills/karpathy-guidelines/references/examples.md` — verbatim copy of upstream
   `EXAMPLES.md`, with an attribution header prepended.
-- `skills/karpathy-guidelines/SKILL.md` — original, but principles 1–4 and the
-  anti-pattern table keep upstream's wording.
+- `skills/karpathy-guidelines/SKILL.md` — original, but principles 1–4 keep upstream's
+  wording, and the anti-pattern table is upstream's `EXAMPLES.md` summary table with two
+  of four rows byte-identical. See that skill's `UPSTREAM.md`.
 
 ## Not vendored
 
