@@ -116,9 +116,5 @@ more specific wins:
 
 ## Source
 
-`multica-ai/andrej-karpathy-skills` @ `2c60614` (main), scraped 2026-12-31. MIT, by
-forrestchang; the licence is declared in `package.json` and the plugin manifest — the repo
-ships no `LICENSE` file. Principles 1–4 and the anti-pattern table are upstream's wording,
-kept deliberately rather than paraphrased. Upstream also distributes this as a Claude Code
-plugin (`/plugin marketplace add forrestchang/andrej-karpathy-skills`) and as a Cursor
-project rule (`.cursor/rules/karpathy-guidelines.mdc`).
+Derived from `multica-ai/andrej-karpathy-skills` @ `2c60614`. MIT, by forrestchang.
+Exactly which parts are upstream's, and how to re-sync them: `UPSTREAM.md`.

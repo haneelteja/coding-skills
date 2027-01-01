@@ -16,11 +16,11 @@ Re-verified against upstream at `2c60614` on 2027-01-01:
 | File | Relationship to upstream |
 |---|---|
 | `references/examples.md` | **Verbatim** copy of upstream `EXAMPLES.md`. All 522 lines are identical once the six-line attribution header is removed. Upstream is LF, so there is no line-ending caveat. |
-| `SKILL.md` | Rewritten here, but 52 of its 124 lines match upstream's `skills/karpathy-guidelines/SKILL.md` line for line: the four principle headings, their one-line statements, and most bullets beneath them. Kept deliberately rather than paraphrased — the wording is the point. |
+| `SKILL.md` | Rewritten here, but 52 of its 120 lines match upstream's `skills/karpathy-guidelines/SKILL.md` line for line: the four principle headings, their one-line statements, and most bullets beneath them. Kept deliberately rather than paraphrased — the wording is the point. |
 | `SKILL.md` § Anti-patterns | Also upstream's, from `EXAMPLES.md` § "Anti-Patterns Summary" rather than from upstream's `SKILL.md`. Two of its four rows are byte-identical; the other two differ only by an article (`for single discount calculation` → `for a single discount calculation`). |
 
-`SKILL.md` also carries a `## Source` section saying much of this. That duplication is
-known; if the two ever disagree, this file is the one that was checked against upstream.
+`SKILL.md` carries a two-line `## Source` pointing here, and nothing more: provenance is
+not something the model needs in context while applying the principles.
 
 ## What was added here
 
